@@ -60,46 +60,9 @@ The extension pairs fresh latitude and longitude samples with matching or nearby
 
 Turn off **Smooth playback** to display recorded positions throughout playback. The route always comes from recorded fixes; estimated marker positions are not additional measured GPS fixes.
 
-## Follow a Signal Plot cursor during replay
-
-1. Add **Kvaser Signal Plot 1.2.0** to the same workspace. Open GPS Map before replaying so it can collect the route.
-2. Pause Signal Plot and enable a time cursor.
-3. Drag the cursor. GPS Map moves the marker to the last collected fix at or before that measurement time and displays the selected plot time in seconds.
-4. If both cursors are visible, choose **Follow cursor** in GPS Map. If multiple Signal Plot panes are present, choose one using the **Signal Plot** selector.
-5. Resume plotting to return to the latest GPS fix. While the plot is paused without a visible cursor, the map holds at the pause position.
-6. Enable **Follow GPS** if you want the map to recenter as the marker moves.
-
-GPS Map reads Signal Plot 1.2.0’s CanKing session data. A cursor drag may be followed by a short delay while CanKing saves the new position.
-
-## Troubleshooting and limitations
-
-**No basemap:** Check internet access and access to the selected map provider. Measurement replay does not remove the internet requirement for basemaps.
-
-**No position or an incorrect location:** Check the selected latitude/longitude channels, signed decimal-degree decoding, and incoming GPS traffic. Confirm the timestamps allow samples to be paired.
-
-**Missing earlier route:** The pane collects fixes it receives. Open GPS Map before replaying, and remember that a new measurement or signal selection starts a new route.
-
-**Cursor does not move the marker:** Check that Signal Plot 1.2.0 is in the same workspace, paused, and has a visible time cursor. Verify the chosen plot pane and cursor, and allow time for the session state to update.
-
-This is example software for self-service use. Validate coordinate decoding, timestamps, GPS quality, and map behavior for your application. Smooth marker movement is an estimate, not a measurement of the path between fixes. Map imagery and coordinate display alone do not establish positioning accuracy.
-
 ## Version 1.2.0
 
 This package documents street/satellite mapping, decoded signal selection, route collection, smooth playback, Signal Plot 1.2.0 cursor integration, demo routes, and manual coordinate entry. A separate change-by-change release history was not included in the supplied package.
-
-## Feedback and product support
-
-Where enabled, use this repository’s **Issues** tab to report problems or suggest improvements. Include your CanKing version, extension version, data source, and steps to reproduce the problem. A response or fix is not guaranteed. Do not include confidential routes, coordinates, databases, or customer data in public reports.
-
-For general Kvaser product information, downloads, and support resources, visit [kvaser.com](https://kvaser.com). This does not imply support for this example extension.
-
-## Distribution, licensing, and map attribution
-
-This repository distributes a built CanKing extension package. The extension’s package metadata is marked `UNLICENSED`; no open-source license for the extension or original development source project was supplied. Public download availability does not itself grant an open-source license. No additional license permissions are granted by this README.
-
-The archive includes separate third-party license notices for Leaflet, React, and React DOM under `package/dist/third-party/`. These notices remain intact in the original download and do not change the extension’s own license designation.
-
-Map rendering uses [Leaflet](https://leafletjs.com/). Street map data is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Satellite imagery uses Esri World Imagery. Retain the map-provider attribution shown by the extension when displaying or sharing maps.
 
 ---
 
